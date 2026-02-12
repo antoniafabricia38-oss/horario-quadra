@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reserva de Quadra • Escola do Futuro Raul Brandão de Castro</title>
+  <style>
+    :root{
+      --bg:#070b16;
+      --card:#0e1630;
+      --card2:#0c1329;
+      --border:rgba(255,255,255,.10);
+      --text:#eef3ff;
+      --muted:#9db0d6;
+      --accent:#5dd6ff;
+      --accent2:#4ade80;
+      --danger:#ff5d6c;
+      --shadow: 0 24px 70px rgba(0,0,0,.45);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(93,214,255,.18), transparent 55%),
+        radial-gradient(900px 520px at 85% 10%, rgba(74,222,128,.14), transparent 58%),
+        linear-gradient(180deg, #070b16, #050815);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:22px;
+    }
+    .app{width:min(1040px, 100%);}
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .mark{
+      width:42px;height:42px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(93,214,255,.95), rgba(74,222,128,.9));
+      box-shadow: 0 18px 45px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 55%);
+      transform: rotate(25deg);
+      opacity:.45;
+    }
+    .brand h1{
+      font-size:16px; margin:0; line-height:1.2;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:3px 0 0 0;
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.25;
+    }
+    .pill{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background: rgba(255,255,255,.03);
+      backdrop-filter: blur(10px);
+    }
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:.15s transform, .15s background, .15s box-shadow;
+      font-weight:800;
+      letter-spacing:.2px;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.06); box-shadow: 0 10px 30px rgba(0,0,0,.20);}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(93,214,255,.95), rgba(74,222,128,.9));
+      border:none;
+      color:#06101b;
+      box-shadow: 0 16px 40px rgba(93,214,255,.10);
+    }
+    .btn.danger{
+      background: rgba(255,93,108,.12);
+      border:1px solid rgba(255,93,108,.35);
+      color:#ffd7db;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+    }
+    @media (min-width: 940px){
+      .grid{grid-template-columns: 1.05fr .95fr;}
+    }
+
+    .card{
+      background: rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      backdrop-filter: blur(10px);
+    }
+    .cardHead{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+    }
+    .title{
+      font-size:18px;
+      margin:0;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+    .muted{color:var(--muted); font-size:13px; line-height:1.35;}
+    .badge{
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      font-weight:900;
+      white-space:nowrap;
+    }
+    .badge.ok{
+      border-color: rgba(74,222,128,.35);
+      background: rgba(74,222,128,.10);
+      color:#d8ffe7;
+    }
+    .badge.warn{
+      border-color: rgba(255,213,93,.35);
+      background: rgba(255,213,93,.10);
+      color:#fff2d6;
+    }
+
+    label{
+      display:block;
+      font-size:12px;
+      font-weight:900;
+      color:var(--muted);
+      margin:0 0 6px 2px;
+      letter-spacing:.2px;
+      text-transform: uppercase;
+    }
+    input, select{
+      width:100%;
+      padding:11px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      outline:none;
+      background: rgba(0,0,0,.25);
+      color:var(--text);
+    }
+    input::placeholder{color: rgba(238,243,255,.45)}
+    .row{display:grid; gap:10px; margin-top:12px;}
+    @media (min-width: 560px){
+      .row.cols2{grid-template-columns:1fr 1fr;}
+      .row.cols3{grid-template-columns:1fr 1fr 1fr;}
+    }
+    .divider{height:1px; background: var(--border); margin:14px 0;}
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+    .chip{
+      padding:9px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+      font-weight:900;
+      font-size:13px;
+      user-select:none;
+      transition:.12s transform, .12s background, .12s box-shadow;
+    }
+    .chip:hover{transform: translateY(-1px); background: rgba(255,255,255,.06); box-shadow: 0 10px 24px rgba(0,0,0,.18);}
+    .chip.selected{
+      border-color: rgba(93,214,255,.70);
+      box-shadow: 0 0 0 3px rgba(93,214,255,.14);
+    }
+    .chip.booked{
+      opacity:.55;
+      cursor:not-allowed;
+      text-decoration: line-through;
+      transform:none !important;
+      box-shadow:none !important;
+    }
+    .chip.closed{
+      opacity:.55;
+      cursor:not-allowed;
+      transform:none !important;
+      box-shadow:none !important;
+    }
+
+    .list{display:flex; flex-direction:column; gap:10px; margin-top:12px;}
+    .item{
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.20);
+      border-radius:16px;
+      padding:12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .item strong{display:block; font-weight:950;}
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .kpi{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .kpi .badge{font-weight:900}
+    .screen{display:none;}
+    .screen.active{display:block;}
+    .centerCard{width:min(560px, 100%); margin:0 auto;}
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: rgba(10,16,28,.92);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.55);
+      display:none;
+      gap:10px;
+      align-items:center;
+      font-weight:900;
+      max-width: min(760px, 92vw);
+      backdrop-filter: blur(10px);
+    }
+    .toast.show{display:flex}
+    .dot{width:10px;height:10px;border-radius:999px;background:var(--accent)}
+    .helper{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+      margin-top:12px;
+    }
+    .helper b{display:block}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- LOGIN -->
+    <section id="loginScreen" class="screen active">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark"></div>
+          <div>
+            <h1>Escola do Futuro Raul Brandão de Castro</h1>
+            <p>Portal de Reservas • Quadra esportiva</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card centerCard">
+        <div class="cardHead">
+          <div>
+            <h2 class="title">Acessar o sistema</h2>
+            <div class="muted">Entre para reservar horários na quadra.</div>
+          </div>
+          <span class="badge ok">PRO</span>
+        </div>
+
+        <div class="row cols2">
+          <div>
+            <label>Usuário</label>
+            <input id="user" placeholder="Digite seu usuário" autocomplete="username">
+          </div>
+          <div>
+            <label>Senha</label>
+            <input id="pass" type="password" placeholder="Digite sua senha" autocomplete="current-password">
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:14px;">
+          <button class="btn primary" id="btnLogin">Entrar</button>
+        </div>
+
+        <div class="helper">
+          <div class="dot"></div>
+          <div class="muted">
+            <b>Horário de funcionamento</b>
+            Seg–Sex: 08:00–22:00 • Sábado: 08:00–19:00 • Domingo: fechado
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <section id="appScreen" class="screen">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark"></div>
+          <div>
+            <h1>Escola do Futuro Raul Brandão de Castro</h1>
+            <p id="welcome">Bem-vindo!</p>
+          </div>
+        </div>
+
+        <div class="pill">
+          <span class="muted" id="clock">--:--</span>
+          <button class="btn danger" id="btnLogout">Sair</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- Reservar -->
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <h2 class="title">Reservar a quadra</h2>
+              <div class="muted">Selecione a data e escolha um horário disponível.</div>
+            </div>
+            <span class="badge ok">Quadra Única</span>
+          </div>
+
+          <div class="row cols2">
+            <div>
+              <label>Responsável</label>
+              <input id="nome" placeholder="Ex.: João Pedro">
+            </div>
+            <div>
+              <label>Contato (opcional)</label>
+              <input id="contato" placeholder="Ex.: (62) 9xxxx-xxxx">
+            </div>
+          </div>
+
+          <div class="row cols3">
+            <div>
+              <label>Data</label>
+              <input id="data" type="date">
+            </div>
+            <div>
+              <label>Dia da semana</label>
+              <input id="diaSemana" disabled placeholder="Selecione uma data">
+            </div>
+            <div>
+              <label>Duração</label>
+              <select id="duracao">
+                <option value="60">1 hora</option>
+                <option value="90">1h30</option>
+                <option value="120">2 horas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div>
+            <label>Horários</label>
+            <div class="muted" id="statusDia">Selecione uma data para ver os horários.</div>
+            <div class="chips" id="horarios"></div>
+          </div>
+
+          <div class="row" style="margin-top:14px;">
+            <button class="btn primary" id="btnReservar">Confirmar Reserva</button>
+          </div>
+
+          <div class="kpi">
+            <span class="badge">Seg–Sex 08:00–22:00</span>
+            <span class="badge">Sáb 08:00–19:00</span>
+            <span class="badge warn">Dom fechado</span>
+          </div>
+        </div>
+
+        <!-- Reservas -->
+        <div class="card">
+          <div class="cardHead">
+            <div>
+              <h2 class="title">Reservas</h2>
+              <div class="muted">Veja, filtre e cancele reservas.</div>
+            </div>
+            <span class="badge" id="countBadge">0 reservas</span>
+          </div>
+
+          <div class="row cols2">
+            <div>
+              <label>Filtrar por data</label>
+              <input id="filtroData" type="date">
+            </div>
+            <div>
+              <label>Filtrar por responsável</label>
+              <input id="filtroNome" placeholder="Digite um nome">
+            </div>
+          </div>
+
+          <div class="list" id="lista"></div>
+
+          <div class="row" style="margin-top:14px;">
+            <button class="btn" id="btnLimpar">Limpar todas as reservas</button>
+          </div>
+
+          <p class="muted" style="margin-top:10px;">
+            As reservas ficam salvas neste navegador (modelo local).
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"><span class="dot"></span><span id="toastMsg">Ok</span></div>
+
+<script>
+  const $ = (sel) => document.querySelector(sel);
+  const STORAGE_KEY = "reservas_escola_futuro_v2";
+  const SESSION_KEY = "sessao_escola_futuro_v2";
+
+  // Funcionamento:
+  // Seg-Sex: 08:00-22:00
+  // Sáb: 08:00-19:00
+  // Dom: fechado
+  const OPEN = { weekday: { start: "08:00", end: "22:00" }, saturday: { start: "08:00", end: "19:00" } };
+
+  // Gera slots de 60 min (padrão) dentro do funcionamento
+  function genSlots(startHHMM, endHHMM){
+    const [sh, sm] = startHHMM.split(":").map(Number);
+    const [eh, em] = endHHMM.split(":").map(Number);
+    const start = sh*60 + sm;
+    const end = eh*60 + em;
+
+    const slots = [];
+    for(let t = start; t < end; t += 60){
+      const hh = String(Math.floor(t/60)).padStart(2,"0");
+      const mm = String(t%60).padStart(2,"0");
+      slots.push(`${hh}:${mm}`);
+    }
+    return slots; // ex: 08:00 ... 21:00 (último começa 21:00 e vai até 22:00)
+  }
+
+  function showToast(msg){
+    $("#toastMsg").textContent = msg;
+    $("#toast").classList.add("show");
+    setTimeout(()=>$("#toast").classList.remove("show"), 2500);
+  }
+
+  function loadReservas(){
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+    catch { return []; }
+  }
+  function saveReservas(arr){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+  }
+
+  function formatDateBR(iso){
+    if(!iso) return "";
+    const [y,m,d] = iso.split("-");
+    return `${d}/${m}/${y}`;
+  }
+
+  function weekdayInfo(iso){
+    if(!iso) return { name:"", idx:0 };
+    const dt = new Date(iso + "T00:00:00");
+    const dias = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+    return { name: dias[dt.getDay()], idx: dt.getDay() };
+  }
+
+  function nowClock(){
+    const dt = new Date();
+    const hh = String(dt.getHours()).padStart(2,"0");
+    const mm = String(dt.getMinutes()).padStart(2,"0");
+    $("#clock").textContent = `${hh}:${mm}`;
+  }
+
+  function setScreen(screen){
+    $("#loginScreen").classList.remove("active");
+    $("#appScreen").classList.remove("active");
+    $(screen).classList.add("active");
+  }
+
+  function checkSession(){
+    const s = localStorage.getItem(SESSION_KEY);
+    if(!s) return null;
+    try { return JSON.parse(s); } catch { return null; }
+  }
+
+  function login(user){
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ user, at: Date.now() }));
+    $("#welcome").textContent = `Bem-vindo, ${user}!`;
+    setScreen("#appScreen");
+    renderAll();
+    showToast("Login feito com sucesso!");
+  }
+
+  function logout(){
+    localStorage.removeItem(SESSION_KEY);
+    setScreen("#loginScreen");
+    showToast("Você saiu.");
+  }
+
+  // Reserva (quadra única)
+  let selectedTime = null;
+
+  function isBooked(dateISO, time){
+    const reservas = loadReservas();
+    return reservas.some(r => r.data === dateISO && r.hora === time);
+  }
+
+  // Verifica se uma reserva com duração (min) cabe no funcionamento e não invade reservas existentes
+  function canReserve(dateISO, startTime, durMin){
+    const info = weekdayInfo(dateISO);
+    if(info.idx === 0) return { ok:false, reason:"Domingo a quadra está fechada." };
+
+    const hours = (info.idx === 6) ? OPEN.saturday : OPEN.weekday;
+    const slots = genSlots(hours.start, hours.end);
+
+    if(!slots.includes(startTime)) return { ok:false, reason:"Horário fora do funcionamento." };
+
+    // checar se duração cabe antes do fechamento
+    const [h,m] = startTime.split(":").map(Number);
+    const start = h*60+m;
+    const end = start + durMin;
+
+    const [eh, em] = hours.end.split(":").map(Number);
+    const close = eh*60+em;
+    if(end > close) return { ok:false, reason:"A duração ultrapassa o horário de fechamento." };
+
+    // checar conflito com reservas por blocos de 60 min (simples e bem prático)
+    const neededBlocks = Math.ceil(durMin / 60);
+    for(let i=0;i<neededBlocks;i++){
+      const t = start + i*60;
+      const hh = String(Math.floor(t/60)).padStart(2,"0");
+      const mm = String(t%60).padStart(2,"0");
+      const slot = `${hh}:${mm}`;
+      if(isBooked(dateISO, slot)) return { ok:false, reason:"Conflito com uma reserva existente." };
+    }
+    return { ok:true };
+  }
+
+  function buildTimeChips(){
+    const container = $("#horarios");
+    container.innerHTML = "";
+
+    const dateISO = $("#data").value;
+    selectedTime = null;
+
+    if(!dateISO){
+      $("#statusDia").textContent = "Selecione uma data para ver os horários.";
+      return;
+    }
+
+    const info = weekdayInfo(dateISO);
+    $("#diaSemana").value = info.name;
+
+    if(info.idx === 0){
+      $("#statusDia").textContent = "Domingo: fechado.";
+      const chip = document.createElement("div");
+      chip.className = "chip closed";
+      chip.textContent = "Fechado";
+      container.appendChild(chip);
+      return;
+    }
+
+    const hours = (info.idx === 6) ? OPEN.saturday : OPEN.weekday;
+    const slots = genSlots(hours.start, hours.end);
+
+    $("#statusDia").textContent =
+      (info.idx === 6)
+      ? "Sábado (08:00–19:00) • escolha um horário"
+      : "Seg–Sex (08:00–22:00) • escolha um horário";
+
+    slots.forEach(t => {
+      const booked = isBooked(dateISO, t);
+
+      const chip = document.createElement("div");
+      chip.className = "chip";
+      chip.textContent = t;
+
+      if(booked) chip.classList.add("booked");
+
+      chip.addEventListener("click", () => {
+        if(booked){
+          showToast("Esse horário já está reservado.");
+          return;
+        }
+        // seleciona visualmente
+        [...container.querySelectorAll(".chip")].forEach(c=>c.classList.remove("selected"));
+        chip.classList.add("selected");
+        selectedTime = t;
+      });
+
+      container.appendChild(chip);
+    });
+  }
+
+  function reservar(){
+    const nome = $("#nome").value.trim();
+    const contato = $("#contato").value.trim();
+    const data = $("#data").value;
+    const duracao = Number($("#duracao").value);
+
+    if(!nome){ showToast("Digite o nome do responsável."); return; }
+    if(!data){ showToast("Selecione uma data."); return; }
+    if(!selectedTime){ showToast("Escolha um horário."); return; }
+
+    const check = canReserve(data, selectedTime, duracao);
+    if(!check.ok){
+      showToast(check.reason);
+      buildTimeChips();
+      renderLista();
+      return;
+    }
+
+    // grava reservas em blocos de 60 min (para travar os horários)
+    const blocks = Math.ceil(duracao/60);
+    const [h,m] = selectedTime.split(":").map(Number);
+    const start = h*60+m;
+
+    const reservas = loadReservas();
+    const info = weekdayInfo(data);
+
+    for(let i=0;i<blocks;i++){
+      const t = start + i*60;
+      const hh = String(Math.floor(t/60)).padStart(2,"0");
+      const mm = String(t%60).padStart(2,"0");
+      const slot = `${hh}:${mm}`;
+
+      reservas.push({
+        id: crypto.randomUUID(),
+        grupo: null, // mantém compatível
+        nome,
+        contato,
+        data,
+        dia: info.name,
+        hora: slot,
+        duracaoTotal: duracao,
+        createdAt: Date.now()
+      });
+    }
+
+    reservas.sort((a,b)=> (a.data+a.hora).localeCompare(b.data+b.hora));
+    saveReservas(reservas);
+
+    showToast("Reserva criada!");
+    buildTimeChips();
+    renderLista();
+  }
+
+  function cancelar(id){
+    const reservas = loadReservas().filter(r => r.id !== id);
+    saveReservas(reservas);
+    showToast("Reserva cancelada.");
+    buildTimeChips();
+    renderLista();
+  }
+
+  function limparTudo(){
+    saveReservas([]);
+    showToast("Todas as reservas foram removidas.");
+    buildTimeChips();
+    renderLista();
+  }
+
+  function renderLista(){
+    const lista = $("#lista");
+    lista.innerHTML = "";
+
+    const filtroData = $("#filtroData").value;
+    const filtroNome = $("#filtroNome").value.trim().toLowerCase();
+
+    let reservas = loadReservas();
+    if(filtroData) reservas = reservas.filter(r => r.data === filtroData);
+    if(filtroNome) reservas = reservas.filter(r => (r.nome||"").toLowerCase().includes(filtroNome));
+
+    $("#countBadge").textContent = `${reservas.length} reservas`;
+
+    if(reservas.length === 0){
+      const empty = document.createElement("div");
+      empty.className = "muted";
+      empty.style.padding = "10px 2px";
+      empty.textContent = "Nenhuma reserva encontrada.";
+      lista.appendChild(empty);
+      return;
+    }
+
+    reservas.forEach(r => {
+      const item = document.createElement("div");
+      item.className = "item";
+
+      const left = document.createElement("div");
+      left.innerHTML = `
+        <strong>Quadra • ${r.hora}</strong>
+        <div class="meta">
+          <span>${r.nome}</span>
+          <span>•</span>
+          <span>${r.dia}, ${formatDateBR(r.data)}</span>
+          ${r.contato ? `<span>•</span><span>${r.contato}</span>` : ``}
+        </div>
+      `;
+
+      const right = document.createElement("div");
+      right.style.display = "flex";
+      right.style.gap = "8px";
+      right.style.alignItems = "center";
+
+      const badge = document.createElement("span");
+      badge.className = "badge ok";
+      badge.textContent = "Confirmada";
+
+      const btn = document.createElement("button");
+      btn.className = "btn danger";
+      btn.textContent = "Cancelar";
+      btn.addEventListener("click", ()=>cancelar(r.id));
+
+      right.appendChild(badge);
+      right.appendChild(btn);
+
+      item.appendChild(left);
+      item.appendChild(right);
+      lista.appendChild(item);
+    });
+  }
+
+  function renderAll(){
+    const d = $("#data").value;
+    $("#diaSemana").value = d ? weekdayInfo(d).name : "";
+    buildTimeChips();
+    renderLista();
+  }
+
+  // Eventos
+  $("#btnLogin").addEventListener("click", ()=>{
+    const u = $("#user").value.trim();
+    const p = $("#pass").value.trim();
+    if(!u || !p){ showToast("Preencha usuário e senha."); return; }
+    login(u);
+  });
+
+  $("#btnLogout").addEventListener("click", logout);
+  $("#btnReservar").addEventListener("click", reservar);
+  $("#btnLimpar").addEventListener("click", limparTudo);
+
+  $("#data").addEventListener("change", ()=>{
+    selectedTime = null;
+    renderAll();
+  });
+
+  $("#duracao").addEventListener("change", ()=>{
+    // não muda slots, mas força revalidar seleção
+    showToast("Duração atualizada.");
+  });
+
+  $("#filtroData").addEventListener("change", renderLista);
+  $("#filtroNome").addEventListener("input", renderLista);
+
+  // relógio
+  nowClock();
+  setInterval(nowClock, 1000 * 15);
+
+  // iniciar
+  (function init(){
+    // data mínima = hoje
+    const today = new Date();
+    const y = today.getFullYear();
+    const m = String(today.getMonth()+1).padStart(2,"0");
+    const d = String(today.getDate()).padStart(2,"0");
+    const iso = `${y}-${m}-${d}`;
+    $("#data").min = iso;
+    $("#filtroData").min = iso;
+
+    const sessao = checkSession();
+    if(sessao?.user){
+      $("#welcome").textContent = `Bem-vindo, ${sessao.user}!`;
+      setScreen("#appScreen");
+      renderAll();
+    } else {
+      setScreen("#loginScreen");
+    }
+
+    $("#pass").addEventListener("keydown", (e)=>{
+      if(e.key === "Enter") $("#btnLogin").click();
+    });
+  })();
+</script>
+</body>
+</html>
